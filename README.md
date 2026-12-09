@@ -1,0 +1,66 @@
+# BAG on a Raspberry Pi: edge benchmark for a 5G-IoT gateway
+
+On-device benchmark of the bounded-acquittal gate (BAG) for the 5G-IoT edge. The gate clears a flow only if three members agree: the full MobileNetV2 on the flow image (F), the same network on the image with sender-editable bytes zeroed (B), and an XGBoost model on length features (C).
+
+This repository holds the trained edge bundle and the benchmark. Everything runs on the Pi itself; no second machine is needed after the clone.
+
+## What it measures
+- Peak memory, model sizes, parameter count
+- Per-flow latency (median, p95, p99) for F, B, C and the full gate at batch 1; throughput at batch 64
+- Sustained load with temperature and clock logged, to catch thermal throttling
+- Whether the Pi reaches the same decisions as the server on the same flows
+- Forged-clearance test: share of header-forged malware flows cleared by an F-only gate versus BAG
+
+## Run it (Ubuntu or Raspberry Pi OS, 64-bit)
+
+```bash
+# 0. Device info (send this with your results)
+cat /proc/device-tree/model; uname -m; free -h | head -2; lsb_release -d; python3 --version; vcgencmd measure_temp
+
+# 1. Get the code
+sudo apt update && sudo apt install -y git python3-venv python3-pip libgomp1
+git clone https://github.com/sxdxde/CNS-PROJECT.git && cd CNS-PROJECT
+
+# 2. Install (10-30 minutes; torch is about 100 MB)
+python3 -m venv env && source env/bin/activate
+pip install --upgrade pip
+pip install numpy pandas scikit-learn scipy einops xgboost torch
+python code/pi/pi_check.py          # must print: all imports ok
+
+# 3. Fix the clock and note the throttle flag
+echo performance | sudo tee /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor
+vcgencmd get_throttled              # 0x0 means no throttling so far
+
+# 4. Benchmark (3-5 minutes each; close other programs, use wired network)
+python code/pi/pi_bench.py --bundle edge_bundle_iot23 --tag pi_4t --threads 4 --sustain 120
+python code/pi/pi_bench.py --bundle edge_bundle_iot23 --tag pi_1t --threads 1 --sustain 120
+python code/pi/pi_bench.py --bundle edge_bundle_iot23 --tag pi_4t_run2 --threads 4
+
+# 5. Collect results
+vcgencmd get_throttled
+cat edge_bundle_iot23/pi_*.json
+```
+
+Each run prints a JSON and saves it as `edge_bundle_iot23/pi_<tag>.json`. The first call is slow while PyTorch warms up.
+
+Optional: with a USB-C power meter, note the idle watts (one minute after boot, nothing running) and the watts at the 60 s mark of each `--sustain` run.
+
+## If something fails
+- `torch` does not install: send the error text; the Pi side can be switched to ONNX Runtime.
+- Any other failure: send the last 20 lines of the error.
+
+## Layout
+| Path | Content |
+|---|---|
+| `edge_bundle_iot23/` | Trained F, B, C, 300 clean and 300 header-forged flow images, server decisions for comparison |
+| `code/pi/pi_bench.py` | The benchmark |
+| `code/pi/pi_check.py` | Import check |
+| `code/pi/export_edge_bundle.py` | Builds the bundle on the training server |
+| `code/pi/forge_pcap.py`, `bag_edge.py` | Header-forging tool and inline gate skeleton (not exercised in this benchmark) |
+| `code/bi/` | Training and evaluation code behind the paper |
+
+## Scope
+This measures the gate on flow images already extracted from the first five packets. It does not run a live packet path, a 5G core emulator or radio-attached sensors.
+
+## Authors
+Sudarshan Sudhakar, Deetya Ashish Mehta, Bhale Pradeepkumar Gajendra. Department of Computer Science and Engineering, IIITDM Kancheepuram.

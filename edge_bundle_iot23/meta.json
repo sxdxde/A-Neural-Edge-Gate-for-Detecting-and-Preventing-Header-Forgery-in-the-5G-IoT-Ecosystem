@@ -1,0 +1,21 @@
+{
+ "run": "iot23",
+ "seed": 6,
+ "layout": "ip",
+ "k": 6,
+ "classes": [
+  "Benign",
+  "C&C",
+  "HeartBeat",
+  "Muhstik",
+  "Okiru",
+  "PortScan"
+ ],
+ "clean_flows": 300,
+ "forged_flows": 300,
+ "server": {
+  "clean_gate_clear_pct": 21.0,
+  "forged_F_clear_pct": 37.0,
+  "forged_gate_clear_pct": 0.0
+ }
+}
