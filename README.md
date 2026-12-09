@@ -43,6 +43,8 @@ cat edge_bundle_iot23/pi_*.json
 
 Each run prints a JSON and saves it as `edge_bundle_iot23/pi_<tag>.json`. The first call is slow while PyTorch warms up.
 
+Open a second terminal on the Pi and run `watch -n 1 'vcgencmd measure_temp; vcgencmd measure_clock arm; vcgencmd get_throttled; free -m | head -2'`. For per-core load, run `htop` (`sudo apt install htop`).
+
 Optional: with a USB-C power meter, note the idle watts (one minute after boot, nothing running) and the watts at the 60 s mark of each `--sustain` run.
 
 ## If something fails
