@@ -47,9 +47,27 @@ Open a second terminal on the Pi and run `watch -n 1 'vcgencmd measure_temp; vcg
 
 Optional: with a USB-C power meter, note the idle watts (one minute after boot, nothing running) and the watts at the 60 s mark of each `--sustain` run.
 
-## If something fails
-- `torch` does not install: send the error text; the Pi side can be switched to ONNX Runtime.
-- Any other failure: send the last 20 lines of the error.
+## Troubleshooting
+
+### `ModuleNotFoundError: No module named 'torch'`
+1. Check the venv is active. The prompt should start with `(env)`:
+   ```bash
+   cd ~/CNS-PROJECT && source env/bin/activate
+   which python    # should end in CNS-PROJECT/env/bin/python
+   ```
+   A new terminal drops the venv, so activate it again each time. Do not run the benchmark with `sudo`, which bypasses the venv.
+2. Check torch is installed:
+   ```bash
+   pip list 2>/dev/null | grep -i -E "torch|numpy|xgboost"
+   pip install torch      # if missing; read the output
+   ```
+   - `Killed` or `No space left on device`: check `df -h /` and `free -h`; retry with `pip install --no-cache-dir torch`.
+   - `No matching distribution found`: run `uname -m`. It must say `aarch64`. If it says `armv7l`, the OS is 32-bit and has no torch wheel; use a 64-bit OS.
+3. Check the Python version with `python3 --version`. Python 3.13 or later may lack torch wheels; use 3.10 to 3.12.
+4. Confirm with `python code/pi/pi_check.py` (must print `all imports ok`).
+
+### Other failures
+Send the output of `uname -m`, `python3 --version`, `which python`, and the last 20 lines of the error. If torch cannot be installed at all, the Pi side can be switched to ONNX Runtime.
 
 ## Layout
 | Path | Content |
