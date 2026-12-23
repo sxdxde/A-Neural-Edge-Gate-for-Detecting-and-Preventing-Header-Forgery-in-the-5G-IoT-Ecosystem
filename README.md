@@ -1,8 +1,6 @@
 # A Neural Edge Gate for Detecting and Preventing Header Forgery in the 5G-IoT Ecosystem
 
-Neural classifiers that read raw packet bytes can be fooled by header fields a compromised device rewrites freely. The Bounded-Acquittal Gate (BAG) lets headers convict a flow but never acquit it: a flow passes only when the full model (F), a header-blind copy (B) and a packet-length model (C) all agree.
-
-![Detection pipeline](netsoft/figs/fig_arch.png)
+Setup and results for the paper.
 
 ![Placement in a 5G-IoT network (intended, not measured behind a 5G core)](netsoft/figs/fig_scenario.png)
 
@@ -91,15 +89,14 @@ Send the output of `uname -m`, `python3 --version`, `which python`, and the last
 | `code/pi/pi_check.py` | Import check |
 | `code/pi/export_edge_bundle.py` | Builds the bundle on the training server |
 | `code/pi/forge_pcap.py`, `bag_edge.py` | Header-forging tool and early inline gate skeleton (not exercised in this benchmark) |
-| `code/bi/` | Training and evaluation code behind the paper, including the every-window gate BAG-W (`w_build.py`, `w_gate.py`) |
+| `code/bi/` | Training and evaluation code behind the paper |
 | `code/fiveg/` | 5G dataset builders and the mutable-field definitions |
-| `netsoft/live/` | Inline gateway, virtual-network scripts, scoring code and summary results of the replay |
+| `netsoft/live/` | Virtual-network topology and summary results of the inline replay |
 | `netsoft/pi_results/` | Measured Raspberry Pi results and frozen package versions |
-| `netsoft/figs/`, `netsoft/make_fig_*.py` | Diagrams and figure scripts |
-| `remote_mirror/results/` | Result files read by `make_fig_results_ns.py` |
+| `netsoft/figs/` | Setup and result figures |
 
 ## Inline replay
-`netsoft/live/run_nidd.sh` and `run_live.sh` need Linux with root, network namespaces, nftables, tcpdump and tcpreplay. Usage is in the first lines of each script. The packet captures and the 5G-NIDD data are not included.
+The virtual network is defined in `netsoft/live/topo.sh`. Summary results are in `netsoft/live/results_*/`.
 
 ## Scope
 The Pi benchmark measures the gate on flow images already extracted from the first five packets. It does not run a live packet path. The inline replay runs a live packet path in a virtual network. Neither uses a 5G core or radio-attached sensors.
