@@ -1,0 +1,158 @@
+{
+ "trace": "clean",
+ "mode": "F",
+ "malware": {
+  "flows": 1906,
+  "packets": 19067,
+  "packets_dropped_pct": 67.079,
+  "flows_over_5_packets": 810,
+  "of_those_delivered_in_full": 0,
+  "of_those_any_packet_dropped": 810,
+  "packets_after_5th_delivered_pct": 3.45,
+  "decided": 872,
+  "verdicts": {
+   "block": 872
+  },
+  "clear_equals_server": 872
+ },
+ "malware_reached_by_forging": {
+  "flows": 1341,
+  "packets": 16907,
+  "packets_dropped_pct": 72.999,
+  "flows_over_5_packets": 616,
+  "of_those_delivered_in_full": 0,
+  "of_those_any_packet_dropped": 616,
+  "packets_after_5th_delivered_pct": 3.571,
+  "decided": 616,
+  "verdicts": {
+   "block": 616
+  },
+  "clear_equals_server": 616
+ },
+ "benign": {
+  "flows": 841,
+  "packets": 17267,
+  "packets_dropped_pct": 0.0,
+  "flows_over_5_packets": 544,
+  "of_those_delivered_in_full": 544,
+  "of_those_any_packet_dropped": 0,
+  "packets_after_5th_delivered_pct": 100.0,
+  "decided": 649,
+  "verdicts": {
+   "allow": 649
+  },
+  "clear_equals_server": 649
+ },
+ "per_class": {
+  "Benign": {
+   "flows": 841,
+   "packets": 17267,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 544,
+   "of_those_delivered_in_full": 544,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": 100.0,
+   "decided": 649,
+   "verdicts": {
+    "allow": 649
+   },
+   "clear_equals_server": 649
+  },
+  "HTTPFlood": {
+   "flows": 305,
+   "packets": 5982,
+   "packets_dropped_pct": 72.2,
+   "flows_over_5_packets": 305,
+   "of_those_delivered_in_full": 0,
+   "of_those_any_packet_dropped": 305,
+   "packets_after_5th_delivered_pct": 3.096,
+   "decided": 305,
+   "verdicts": {
+    "block": 305
+   },
+   "clear_equals_server": 305
+  },
+  "SYNFlood": {
+   "flows": 148,
+   "packets": 444,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 0,
+   "of_those_delivered_in_full": 0,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": null,
+   "decided": 0,
+   "verdicts": {},
+   "clear_equals_server": 0
+  },
+  "SYNScan": {
+   "flows": 278,
+   "packets": 278,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 0,
+   "of_those_delivered_in_full": 0,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": null,
+   "decided": 0,
+   "verdicts": {},
+   "clear_equals_server": 0
+  },
+  "SlowrateDoS": {
+   "flows": 311,
+   "packets": 9897,
+   "packets_dropped_pct": 81.065,
+   "flows_over_5_packets": 311,
+   "of_those_delivered_in_full": 0,
+   "of_those_any_packet_dropped": 311,
+   "packets_after_5th_delivered_pct": 3.824,
+   "decided": 311,
+   "verdicts": {
+    "block": 311
+   },
+   "clear_equals_server": 311
+  },
+  "TCPConnectScan": {
+   "flows": 299,
+   "packets": 306,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 0,
+   "of_those_delivered_in_full": 0,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": null,
+   "decided": 0,
+   "verdicts": {},
+   "clear_equals_server": 0
+  },
+  "UDPFlood": {
+   "flows": 304,
+   "packets": 1899,
+   "packets_dropped_pct": 23.591,
+   "flows_over_5_packets": 194,
+   "of_those_delivered_in_full": 0,
+   "of_those_any_packet_dropped": 194,
+   "packets_after_5th_delivered_pct": 0.0,
+   "decided": 256,
+   "verdicts": {
+    "block": 256
+   },
+   "clear_equals_server": 256
+  },
+  "UDPScan": {
+   "flows": 261,
+   "packets": 261,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 0,
+   "of_those_delivered_in_full": 0,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": null,
+   "decided": 0,
+   "verdicts": {},
+   "clear_equals_server": 0
+  }
+ },
+ "ms_from_5th_packet": {
+  "decision_median": 8.3,
+  "rule_median": 11.7,
+  "rule_p95": 190.6,
+  "rule_max": 1150.5
+ }
+}

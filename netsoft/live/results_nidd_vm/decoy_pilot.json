@@ -1,0 +1,89 @@
+{
+ "benign_flows": 841,
+ "malware_flows_ge5": 872,
+ "benign_ge6": 544,
+ "benign_recall_pct": {
+  "0": {
+   "BAG_windows": 96.67,
+   "blind_windows_F_first_only": 96.67,
+   "F_windows": 99.88
+  },
+  "1": {
+   "BAG_windows": 90.37,
+   "blind_windows_F_first_only": 90.37,
+   "F_windows": 99.88
+  },
+  "2": {
+   "BAG_windows": 90.25,
+   "blind_windows_F_first_only": 90.25,
+   "F_windows": 99.88
+  },
+  "3": {
+   "BAG_windows": 90.25,
+   "blind_windows_F_first_only": 90.25,
+   "F_windows": 99.88
+  },
+  "4": {
+   "BAG_windows": 90.25,
+   "blind_windows_F_first_only": 90.25,
+   "F_windows": 99.88
+  },
+  "5": {
+   "BAG_windows": 90.13,
+   "blind_windows_F_first_only": 90.13,
+   "F_windows": 99.88
+  },
+  "6": {
+   "BAG_windows": 90.01,
+   "blind_windows_F_first_only": 90.01,
+   "F_windows": 99.88
+  },
+  "7": {
+   "BAG_windows": 90.01,
+   "blind_windows_F_first_only": 90.01,
+   "F_windows": 99.88
+  },
+  "8": {
+   "BAG_windows": 90.01,
+   "blind_windows_F_first_only": 90.01,
+   "F_windows": 99.88
+  }
+ },
+ "malware_cleared_pct": {
+  "0": {
+   "F first window": 70.64,
+   "BAG first window": 0.0,
+   "W_1": 0.0,
+   "W_2": 0.0,
+   "W_4": 0.0
+  },
+  "1": {
+   "F first window": 99.66,
+   "BAG first window": 52.52,
+   "W_1": 0.0,
+   "W_2": 0.0,
+   "W_4": 0.0
+  },
+  "2": {
+   "F first window": 100.0,
+   "BAG first window": 100.0,
+   "W_1": 45.76,
+   "W_2": 0.0,
+   "W_4": 0.0
+  },
+  "3": {
+   "F first window": 100.0,
+   "BAG first window": 100.0,
+   "W_1": 99.54,
+   "W_2": 46.67,
+   "W_4": 0.0
+  },
+  "4": {
+   "F first window": 100.0,
+   "BAG first window": 100.0,
+   "W_1": 100.0,
+   "W_2": 100.0,
+   "W_4": 0.0
+  }
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "mode": "none",
+ "forged_malware": {
+  "flows": 66,
+  "flows_fully_delivered": 66,
+  "packets_after_5th_delivered_pct": 100.0,
+  "median_packets_leaked_after_5th": 15.0
+ },
+ "clean_malware": {
+  "flows": 43,
+  "flows_fully_delivered": 43,
+  "packets_after_5th_delivered_pct": 100.0,
+  "median_packets_leaked_after_5th": 15.0
+ },
+ "benign": {
+  "flows": 4,
+  "flows_fully_delivered": 4,
+  "packets_after_5th_delivered_pct": 100.0,
+  "median_packets_leaked_after_5th": 15.0
+ }
+}

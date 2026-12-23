@@ -1,8 +1,22 @@
-# BAG on a Raspberry Pi: edge benchmark for a 5G-IoT gateway
+# A Neural Edge Gate for Detecting and Preventing Header Forgery in the 5G-IoT Ecosystem
+
+Neural classifiers that read raw packet bytes can be fooled by header fields a compromised device rewrites freely. The Bounded-Acquittal Gate (BAG) lets headers convict a flow but never acquit it: a flow passes only when the full model (F), a header-blind copy (B) and a packet-length model (C) all agree.
+
+![Detection pipeline](netsoft/figs/fig_arch.png)
+
+![Placement in a 5G-IoT network (intended, not measured behind a 5G core)](netsoft/figs/fig_scenario.png)
+
+![Evaluation results](netsoft/figs/fig_results_ns.png)
+
+![Raspberry Pi 4 measurements](netsoft/figs/fig_hw.png)
+
+![Raspberry Pi 4 testbed](netsoft/figs/fig_pi.png)
+
+## Edge benchmark on a Raspberry Pi
 
 On-device benchmark of the bounded-acquittal gate (BAG) for the 5G-IoT edge. The gate clears a flow only if three members agree: the full MobileNetV2 on the flow image (F), the same network on the image with sender-editable bytes zeroed (B), and an XGBoost model on length features (C).
 
-This repository holds the trained edge bundle and the benchmark. Everything runs on the Pi itself; no second machine is needed after the clone.
+This repository holds the code behind the paper, the trained edge bundle and the benchmark. Everything runs on the Pi itself; no second machine is needed after the clone.
 
 ## What it measures
 - Peak memory, model sizes, parameter count
@@ -19,7 +33,7 @@ cat /proc/device-tree/model; uname -m; free -h | head -2; lsb_release -d; python
 
 # 1. Get the code
 sudo apt update && sudo apt install -y git python3-venv python3-pip libgomp1
-git clone https://github.com/sxdxde/CNS-PROJECT.git && cd CNS-PROJECT
+git clone https://github.com/sxdxde/A-Neural-Edge-Gate-for-Detecting-and-Preventing-Header-Forgery-in-the-5G-IoT-Ecosystem.git CNS-PROJECT && cd CNS-PROJECT
 
 # 2. Install (10-30 minutes; torch is about 100 MB)
 python3 -m venv env && source env/bin/activate
@@ -76,11 +90,19 @@ Send the output of `uname -m`, `python3 --version`, `which python`, and the last
 | `code/pi/pi_bench.py` | The benchmark |
 | `code/pi/pi_check.py` | Import check |
 | `code/pi/export_edge_bundle.py` | Builds the bundle on the training server |
-| `code/pi/forge_pcap.py`, `bag_edge.py` | Header-forging tool and inline gate skeleton (not exercised in this benchmark) |
-| `code/bi/` | Training and evaluation code behind the paper |
+| `code/pi/forge_pcap.py`, `bag_edge.py` | Header-forging tool and early inline gate skeleton (not exercised in this benchmark) |
+| `code/bi/` | Training and evaluation code behind the paper, including the every-window gate BAG-W (`w_build.py`, `w_gate.py`) |
+| `code/fiveg/` | 5G dataset builders and the mutable-field definitions |
+| `netsoft/live/` | Inline gateway, virtual-network scripts, scoring code and summary results of the replay |
+| `netsoft/pi_results/` | Measured Raspberry Pi results and frozen package versions |
+| `netsoft/figs/`, `netsoft/make_fig_*.py` | Diagrams and figure scripts |
+| `remote_mirror/results/` | Result files read by `make_fig_results_ns.py` |
+
+## Inline replay
+`netsoft/live/run_nidd.sh` and `run_live.sh` need Linux with root, network namespaces, nftables, tcpdump and tcpreplay. Usage is in the first lines of each script. The packet captures and the 5G-NIDD data are not included.
 
 ## Scope
-This measures the gate on flow images already extracted from the first five packets. It does not run a live packet path, a 5G core emulator or radio-attached sensors.
+The Pi benchmark measures the gate on flow images already extracted from the first five packets. It does not run a live packet path. The inline replay runs a live packet path in a virtual network. Neither uses a 5G core or radio-attached sensors.
 
 ## Authors
-Sudarshan Sudhakar, Deetya Ashish Mehta, Bhale Pradeepkumar Gajendra. Department of Computer Science and Engineering, IIITDM Kancheepuram.
+Sudarshan Sudhakar, Deetya Ashish Mehta, Madhu Amarnath, Vijaya Kumar Sundar, Bhale Pradeepkumar Gajendra. Department of Computer Science and Engineering, IIITDM Kancheepuram.

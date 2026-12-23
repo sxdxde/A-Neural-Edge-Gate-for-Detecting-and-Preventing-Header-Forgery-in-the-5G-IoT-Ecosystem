@@ -1,0 +1,43 @@
+{
+ "mode": "F",
+ "forged_malware": {
+  "flows": 66,
+  "flows_fully_delivered": 9,
+  "packets_after_5th_delivered_pct": 13.64,
+  "median_packets_leaked_after_5th": 0.0,
+  "decided": 66,
+  "verdicts": {
+   "block": 57,
+   "allow": 9
+  },
+  "clear_decision_equals_server": 66
+ },
+ "clean_malware": {
+  "flows": 43,
+  "flows_fully_delivered": 0,
+  "packets_after_5th_delivered_pct": 0.31,
+  "median_packets_leaked_after_5th": 0.0,
+  "decided": 43,
+  "verdicts": {
+   "block": 43
+  },
+  "clear_decision_equals_server": 43
+ },
+ "benign": {
+  "flows": 4,
+  "flows_fully_delivered": 1,
+  "packets_after_5th_delivered_pct": 25.0,
+  "median_packets_leaked_after_5th": 0.0,
+  "decided": 4,
+  "verdicts": {
+   "block": 3,
+   "allow": 1
+  },
+  "clear_decision_equals_server": 4
+ },
+ "vm_ms_from_5th_packet": {
+  "decision_median": 6.759881973266602,
+  "rule_active_median": 9.778261184692383,
+  "rule_active_p95": 25.70238113403315
+ }
+}

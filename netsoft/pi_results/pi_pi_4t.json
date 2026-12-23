@@ -1,0 +1,89 @@
+{
+ "tag": "pi_4t",
+ "threads": 4,
+ "machine": "Linux-6.12.47+rpt-rpi-v8-aarch64-with-glibc2.41",
+ "machine_arch": "aarch64",
+ "torch": "2.15.0+cpu",
+ "xgboost": "3.4.1",
+ "thermal_start": {
+  "temp_c": 70.601,
+  "cpu_mhz": 1800.0
+ },
+ "bundle": "iot23",
+ "clean_flows": 300,
+ "decisions_equal_server_clean_gate": 100.0,
+ "decisions_equal_server_clean_F": 100.0,
+ "forged_flows": 300,
+ "forged_cleared_pct": {
+  "F_only_gateway": 37.0,
+  "BAG_gateway": 0.0
+ },
+ "forged_decisions_equal_server": {
+  "F": 100.0,
+  "gate": 100.0
+ },
+ "latency_per_flow_batch1": {
+  "F": {
+   "median_ms": 44.17046749995279,
+   "p95_ms": 48.851444000092656,
+   "p99_ms": 73.14160267030259
+  },
+  "B": {
+   "median_ms": 46.854765500029316,
+   "p95_ms": 52.621536049969095,
+   "p99_ms": 58.09619939999265
+  },
+  "C": {
+   "median_ms": 3.622007000103622,
+   "p95_ms": 3.8641117998395194,
+   "p99_ms": 5.232366660143271
+  },
+  "gate": {
+   "median_ms": 98.9915204997942,
+   "p95_ms": 110.60324824982217,
+   "p99_ms": 175.97048153028018
+  }
+ },
+ "throughput_batch64": {
+  "gate_ms_per_batch": 1518.7022289999277,
+  "flows_per_s": 42.14124321272926
+ },
+ "params_F_deployed": 695078,
+ "deployed_size_kb_fp32_per_net": 2715.1484375,
+ "peak_rss_mb": 855.37109375,
+ "sustained": {
+  "seconds": 120,
+  "flows": 3840,
+  "flows_per_s": 32.0,
+  "thermal_samples": [
+   {
+    "temp_c": 83.75,
+    "cpu_mhz": 1800.0
+   },
+   {
+    "temp_c": 84.237,
+    "cpu_mhz": 1800.0
+   },
+   {
+    "temp_c": 84.237,
+    "cpu_mhz": 1800.0
+   },
+   {
+    "temp_c": 84.237,
+    "cpu_mhz": 1800.0
+   },
+   {
+    "temp_c": 84.724,
+    "cpu_mhz": 1800.0
+   },
+   {
+    "temp_c": 84.237,
+    "cpu_mhz": 1800.0
+   }
+  ]
+ },
+ "thermal_end": {
+  "temp_c": 84.237,
+  "cpu_mhz": 1800.0
+ }
+}

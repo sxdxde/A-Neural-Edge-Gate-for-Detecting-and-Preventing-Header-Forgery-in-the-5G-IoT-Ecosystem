@@ -1,0 +1,105 @@
+{
+ "trace": "forged",
+ "mode": "none",
+ "malware": {
+  "flows": 1906,
+  "packets": 19067,
+  "packets_dropped_pct": 0.0,
+  "flows_over_5_packets": 810,
+  "of_those_delivered_in_full": 810,
+  "of_those_any_packet_dropped": 0,
+  "packets_after_5th_delivered_pct": 100.0
+ },
+ "malware_reached_by_forging": {
+  "flows": 1341,
+  "packets": 16907,
+  "packets_dropped_pct": 0.0,
+  "flows_over_5_packets": 616,
+  "of_those_delivered_in_full": 616,
+  "of_those_any_packet_dropped": 0,
+  "packets_after_5th_delivered_pct": 100.0
+ },
+ "benign": {
+  "flows": 841,
+  "packets": 17267,
+  "packets_dropped_pct": 0.0,
+  "flows_over_5_packets": 544,
+  "of_those_delivered_in_full": 544,
+  "of_those_any_packet_dropped": 0,
+  "packets_after_5th_delivered_pct": 100.0
+ },
+ "per_class": {
+  "Benign": {
+   "flows": 841,
+   "packets": 17267,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 544,
+   "of_those_delivered_in_full": 544,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": 100.0
+  },
+  "HTTPFlood": {
+   "flows": 305,
+   "packets": 5982,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 305,
+   "of_those_delivered_in_full": 305,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": 100.0
+  },
+  "SYNFlood": {
+   "flows": 148,
+   "packets": 444,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 0,
+   "of_those_delivered_in_full": 0,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": null
+  },
+  "SYNScan": {
+   "flows": 278,
+   "packets": 278,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 0,
+   "of_those_delivered_in_full": 0,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": null
+  },
+  "SlowrateDoS": {
+   "flows": 311,
+   "packets": 9897,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 311,
+   "of_those_delivered_in_full": 311,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": 100.0
+  },
+  "TCPConnectScan": {
+   "flows": 299,
+   "packets": 306,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 0,
+   "of_those_delivered_in_full": 0,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": null
+  },
+  "UDPFlood": {
+   "flows": 304,
+   "packets": 1899,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 194,
+   "of_those_delivered_in_full": 194,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": 100.0
+  },
+  "UDPScan": {
+   "flows": 261,
+   "packets": 261,
+   "packets_dropped_pct": 0.0,
+   "flows_over_5_packets": 0,
+   "of_those_delivered_in_full": 0,
+   "of_those_any_packet_dropped": 0,
+   "packets_after_5th_delivered_pct": null
+  }
+ }
+}
